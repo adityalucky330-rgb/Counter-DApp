@@ -16,8 +16,16 @@ export default defineConfig({
         },
     },
     define: {
-        'process.env': {},
+        // Critical: Properly inject process for production builds
+        'process.env': JSON.stringify({}),
+        'process.version': JSON.stringify(''),
+        'process.versions': JSON.stringify({}),
         global: 'globalThis',
+        process: JSON.stringify({
+            env: {},
+            version: '',
+            versions: {}
+        }),
     },
     server: {
         port: 5173,
@@ -35,6 +43,14 @@ export default defineConfig({
                 }),
                 NodeModulesPolyfillPlugin(),
             ],
+        },
+    },
+    build: {
+        rollupOptions: {
+            plugins: [],
+        },
+        commonjsOptions: {
+            transformMixedEsModules: true,
         },
     },
 })

@@ -1,39 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- SEO Meta Tags -->
-    <title>Counter DApp | Web3 Decentralized Counter on Ethereum</title>
-    <meta name="description" content="A modern Web3 Counter DApp built on Ethereum. Experience blockchain technology with a beautiful, production-grade decentralized application featuring Web3Auth and MetaMask integration." />
-    <meta name="keywords" content="Web3, DApp, Ethereum, Counter, Blockchain, Web3Auth, MetaMask, Sepolia" />
-    <meta name="author" content="Counter DApp" />
-    
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Counter DApp | Web3 Decentralized Counter" />
-    <meta property="og:description" content="Experience blockchain technology with a beautiful, production-grade decentralized counter application." />
-    
-    <!-- Theme -->
-    <meta name="theme-color" content="#0a0a0f" />
-    <meta name="color-scheme" content="dark" />
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Critical: Inject process and Buffer globals for Web3 -->
-    <script>
-      window.global = window.global || window;
-      window.process = window.process || { env: {}, version: '', versions: {} };
-      window.Buffer = window.Buffer || { isBuffer: () => false };
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>Counter DApp | Web3 Decentralized Counter on Ethereum</title>
+  <meta name="description"
+    content="A modern Web3 Counter DApp built on Ethereum. Experience blockchain technology with a beautiful, production-grade decentralized application featuring Web3Auth and MetaMask integration." />
+  <meta name="keywords" content="Web3, DApp, Ethereum, Counter, Blockchain, Web3Auth, MetaMask, Sepolia" />
+  <meta name="author" content="Counter DApp" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Counter DApp | Web3 Decentralized Counter" />
+  <meta property="og:description"
+    content="Experience blockchain technology with a beautiful, production-grade decentralized counter application." />
+
+  <!-- Theme -->
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Critical: Inject all necessary globals for Web3 -->
+  <script>
+    // Global polyfills
+    window.global = window.global || window;
+
+    // Process polyfill
+    window.process = window.process || {
+      env: {},
+      version: '',
+      versions: {},
+      nextTick: function (fn) { setTimeout(fn, 0); },
+      cwd: function () { return '/'; },
+      platform: 'browser',
+      browser: true
+    };
+
+    // Buffer polyfill
+    window.Buffer = window.Buffer || {
+      isBuffer: function () { return false; },
+      from: function (data) { return data; },
+      alloc: function (size) { return new Uint8Array(size); }
+    };
+
+    // Events polyfill (for stream.bind error)
+    if (!window.EventEmitter) {
+      window.EventEmitter = function () { };
+      window.EventEmitter.prototype.on = function () { return this; };
+      window.EventEmitter.prototype.emit = function () { return this; };
+      window.EventEmitter.prototype.removeListener = function () { return this; };
+    }
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>
